@@ -1,5 +1,11 @@
 # Changelog — Koollook Widgets
 
+## 0.7.5
+
+- **Koollook Muhurta** and **Koollook Hora** widgets with shared sunrise-based timekeeping
+- Standalone browser pages in `web/muhurta/` and `web/hora/`
+- Dotted title bar dot color tuned for the KoollooK light palette
+
 ## 0.7.4
 
 - Suite **0.7.4**
