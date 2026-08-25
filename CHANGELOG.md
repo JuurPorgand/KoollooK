@@ -4,6 +4,9 @@
 
 - Weather: station picker matches Plasma Weather Report (search by town, all providers, auto-select)
 - Weather: choosing a station enables Apply and saves provider/source
+- Weather: KoollooK vs Plasma Weather Report documented (`plasmoids/com.koollook.weather/README.md`)
+- Calendar: event names sit under the day number in a small font (no overlap)
+
 
 ## 0.7.5
 

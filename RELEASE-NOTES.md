@@ -20,6 +20,8 @@ Splash wordmark: **KoollooK**. Title bar pack is `koollook-titlebar` (KWin Auror
 
 - Weather station picker matches Plasma Weather Report: search by town, all providers, auto-select first station
 - Choosing a station enables Apply and actually saves provider/location
+- Weather docs: how KoollooK Weather relates to Weather Report and KDE location
+- Calendar: event text under the day number, small font
 
 ## 0.7.5
 

@@ -287,24 +287,13 @@ PlasmoidItem {
                 anchors.left: calRoot.showEvents ? eventsPane.right : parent.left
                 anchors.leftMargin: calRoot.showEvents ? Kirigami.Units.smallSpacing * 2 : 0
 
-                PlasmaCalendar.MonthView {
+                MonthGrid {
                     id: monthView
                     anchors.fill: parent
                     today: root.today
                     showWeekNumbers: Plasmoid.configuration.showWeekNumbers
                     firstDayOfWeek: Plasmoid.configuration.firstDayOfWeek
                     eventPluginsManager: eventPlugins
-                    Component.onCompleted: {
-                        if (daysModel)
-                            daysModel.setPluginsManager(eventPlugins)
-                    }
-                    Connections {
-                        target: eventPlugins
-                        function onPluginsChanged() {
-                            if (monthView.daysModel)
-                                monthView.daysModel.setPluginsManager(eventPlugins)
-                        }
-                    }
                 }
             }
         }

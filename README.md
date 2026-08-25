@@ -18,6 +18,13 @@ Plasma 6 widgets, theme, and local accessibility STT. Former Celestial Sky (Glas
 `shared/appearance/ConfigAppearance.qml` is the common Appearance page.
 `shared/timekeeping/koollook-time.js` is the Muhurta/Hora engine (browser + QML).
 `scripts/sync-shared.sh` vendors those files into each plasmoid so Store packages stay self-contained.
+
+## Weather
+
+**KoollooK Weather** uses the same Plasma weather *ions* as **Weather Report** (BBC, NOAA, DWD, wetter.com, Environment Canada), plus Open-Meteo. Type a town in the widget’s Weather page; results look like `Tallinn (BBC Weather)`, the first hit is selected, Apply saves it.
+
+It does **not** read System Settings location, and it does **not** share the saved station with Weather Report — each applet has its own config. Full notes: `plasmoids/com.koollook.weather/README.md`.
+
 ## Package
 
 ```bash

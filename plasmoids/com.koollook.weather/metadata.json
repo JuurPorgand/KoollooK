@@ -12,7 +12,7 @@
       }
     ],
     "Category": "Environment and Weather",
-    "Description": "Current conditions and forecast in a liquid-glass frame, laid out like Plasma Weather Report.",
+    "Description": "KoollooK weather using the same stations and town search as Plasma Weather Report.",
     "Icon": "weather-clouds",
     "Id": "com.koollook.weather",
     "License": "MIT",
