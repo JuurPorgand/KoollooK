@@ -4,127 +4,417 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasma5support as Plasma5Support
-import "org/koollook/location"
+import org.kde.plasma.plasmoid
 
 ColumnLayout {
     id: root
     spacing: Kirigami.Units.smallSpacing
 
-    property string source: "bbcukmet|weather|Tallinn, Estonia, EE|588409"
-    property string locationName: "Tallinn, Estonia, EE"
+    property string source: ""
+    property string locationName: ""
+    property string provider: ""
+    property string placeInfo: ""
     property real latitude: 0
     property real longitude: 0
-    property string provider: "bbcukmet"
-    property bool omMode: provider === "openmeteo"
+
+    property var ionIds: ["bbcukmet", "noaa", "dwd", "wettercom", "envcan"]
+    property var ionNames: ({
+        "bbcukmet": "BBC Weather",
+        "noaa": "NOAA",
+        "dwd": "Deutscher Wetterdienst",
+        "wettercom": "wetter.com",
+        "envcan": "Environment Canada",
+        "openmeteo": "Open-Meteo"
+    })
+    property var hits: []
+    property int searchGen: 0
+    property int pending: 0
+    property bool userPicked: false
+    property bool everSearched: false
+    property bool _syncing: false
+    readonly property bool searching: pending > 0
+    readonly property bool hasSource: source.length > 0
+
+    function providerLabel(id) {
+        if (ionNames && ionNames[id])
+            return ionNames[id]
+        if (id === "bbcukmet")
+            return "BBC Weather"
+        if (id === "noaa")
+            return "NOAA"
+        if (id === "dwd")
+            return "Deutscher Wetterdienst"
+        if (id === "wettercom")
+            return "wetter.com"
+        if (id === "envcan")
+            return "Environment Canada"
+        if (id === "openmeteo")
+            return "Open-Meteo"
+        return id
+    }
+
+    function qualityOf(id) {
+        if (id === "noaa" || id === "envcan")
+            return 3
+        if (id === "bbcukmet" || id === "openmeteo")
+            return 2
+        if (id === "dwd")
+            return 1
+        if (id === "wettercom")
+            return -1
+        return 1
+    }
+
+    function restoreSaved() {
+        var c = Plasmoid.configuration
+        source = c.source || ""
+        locationName = c.location || ""
+        provider = c.provider || ""
+        placeInfo = c.placeInfo || ""
+        latitude = c.latitude || 0
+        longitude = c.longitude || 0
+        userPicked = false
+    }
+
+    function applyHit(h, fromUser) {
+        if (!h)
+            return
+        if (fromUser)
+            userPicked = true
+        else if (userPicked)
+            return
+        source = h.src
+        provider = h.provider
+        locationName = h.display
+        placeInfo = h.placeInfo
+        if (h.hasCoords) {
+            latitude = h.latitude
+            longitude = h.longitude
+        }
+    }
+
+    function parseValidate(sourceName, data) {
+        var out = []
+        if (!data)
+            return out
+        var pid = String(sourceName).split("|")[0]
+        var v = data["validate"]
+        if (typeof v === "string" && v.indexOf("|") >= 0) {
+            var p = v.split("|")
+            if (p.length >= 2 && p[1] === "valid") {
+                pid = p[0]
+                var prefix = p[0] + "|weather|"
+                var i = 2
+                if (p[i] === "multiple" || p[i] === "single")
+                    i++
+                while (i < p.length) {
+                    if (p[i] === "place" && i + 1 < p.length) {
+                        var name = p[i + 1]
+                        var extra = ""
+                        var src = prefix + name
+                        i += 2
+                        if (i < p.length && p[i] === "extra" && i + 1 < p.length) {
+                            extra = p[i + 1]
+                            src = prefix + name + "|" + extra
+                            i += 2
+                        }
+                        out.push({
+                            display: name,
+                            src: src,
+                            provider: pid,
+                            placeInfo: extra.length ? (name + "|" + extra) : name,
+                            hasCoords: false,
+                            latitude: 0,
+                            longitude: 0,
+                            quality: qualityOf(pid)
+                        })
+                    } else {
+                        i++
+                    }
+                }
+            }
+            return out
+        }
+        var keys = Object.keys(data)
+        var k
+        for (k = 0; k < keys.length; k++) {
+            var key = keys[k]
+            if (key === "validate" || key === "engine")
+                continue
+            if (key.indexOf("|weather|") < 0)
+                continue
+            var terms = key.split("|")
+            var val = data[key]
+            var label = (typeof val === "string" && val.length) ? val : (terms.length > 2 ? terms[2] : key)
+            out.push({
+                display: label,
+                src: key,
+                provider: terms[0],
+                placeInfo: terms.slice(2).join("|"),
+                hasCoords: false,
+                latitude: 0,
+                longitude: 0,
+                quality: qualityOf(terms[0])
+            })
+        }
+        return out
+    }
+
+    function addHits(list) {
+        var i, j, h, dup
+        var next = hits.slice()
+        for (i = 0; i < list.length; i++) {
+            h = list[i]
+            dup = false
+            for (j = 0; j < next.length; j++) {
+                if (next[j].src === h.src) {
+                    dup = true
+                    break
+                }
+            }
+            if (!dup)
+                next.push(h)
+        }
+        next.sort(function (a, b) {
+            if (b.quality !== a.quality)
+                return b.quality - a.quality
+            return String(a.display).localeCompare(String(b.display))
+        })
+        hits = next
+        _syncing = true
+        resultsModel.clear()
+        for (i = 0; i < next.length; i++)
+            resultsModel.append(next[i])
+        if (!userPicked && next.length) {
+            applyHit(next[0], false)
+            locationList.currentIndex = 0
+        }
+        _syncing = false
+    }
+
+    function doneOne(gen) {
+        if (gen !== searchGen)
+            return
+        if (pending > 0)
+            pending -= 1
+        if (pending <= 0)
+            searchTimeout.stop()
+    }
+
+    function search(query) {
+        var q = (query || "").trim()
+        userPicked = false
+        hits = []
+        _syncing = true
+        resultsModel.clear()
+        locationList.currentIndex = -1
+        _syncing = false
+        if (q.length < 2) {
+            pending = 0
+            valSrc.connectedSources = []
+            searchTimeout.stop()
+            if (everSearched)
+                restoreSaved()
+            return
+        }
+        everSearched = true
+        searchGen += 1
+        var gen = searchGen
+        var ids = ionIds.length ? ionIds : ["bbcukmet", "noaa", "dwd", "wettercom", "envcan"]
+        pending = ids.length + 1
+        var srcs = []
+        var i
+        for (i = 0; i < ids.length; i++)
+            srcs.push(ids[i] + "|validate|" + q)
+        valSrc.connectedSources = srcs
+        searchOpenMeteo(q, gen)
+        searchTimeout.restart()
+    }
+
+    function searchOpenMeteo(q, gen) {
+        var xhr = new XMLHttpRequest()
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState !== XMLHttpRequest.DONE)
+                return
+            if (gen !== root.searchGen)
+                return
+            var list = []
+            try {
+                if (xhr.status === 200) {
+                    var resp = JSON.parse(xhr.responseText)
+                    var rs = resp.results || []
+                    var i, r, parts, display, src
+                    for (i = 0; i < rs.length; i++) {
+                        r = rs[i]
+                        parts = [r.name]
+                        if (r.admin1)
+                            parts.push(r.admin1)
+                        if (r.country)
+                            parts.push(r.country)
+                        display = parts.join(", ")
+                        src = "openmeteo|weather|" + display + "|" + r.latitude + "," + r.longitude
+                        list.push({
+                            display: display,
+                            src: src,
+                            provider: "openmeteo",
+                            placeInfo: display + "|" + r.latitude + "," + r.longitude,
+                            hasCoords: true,
+                            latitude: r.latitude,
+                            longitude: r.longitude,
+                            quality: qualityOf("openmeteo")
+                        })
+                    }
+                }
+            } catch (e) {
+            }
+            root.addHits(list)
+            root.doneOne(gen)
+        }
+        xhr.open("GET", "https://geocoding-api.open-meteo.com/v1/search?name="
+                 + encodeURIComponent(q) + "&count=8&language=en&format=json")
+        xhr.send()
+    }
+
+    Plasma5Support.DataSource {
+        id: ionSrc
+        engine: "weather"
+        connectedSources: ["ions"]
+        onNewData: function (sourceName, data) {
+            if (sourceName !== "ions" || !data)
+                return
+            var keys = Object.keys(data)
+            var ids = []
+            var names = {
+                "bbcukmet": "BBC Weather",
+                "noaa": "NOAA",
+                "dwd": "Deutscher Wetterdienst",
+                "wettercom": "wetter.com",
+                "envcan": "Environment Canada",
+                "openmeteo": "Open-Meteo"
+            }
+            var k, info
+            for (k = 0; k < keys.length; k++) {
+                if (keys[k] === "engine")
+                    continue
+                info = String(data[keys[k]]).split("|")
+                if (info.length > 1) {
+                    names[info[1]] = info[0]
+                    if (ids.indexOf(info[1]) < 0)
+                        ids.push(info[1])
+                }
+            }
+            if (ids.length)
+                root.ionIds = ids
+            root.ionNames = names
+        }
+    }
 
     Plasma5Support.DataSource {
         id: valSrc
         engine: "weather"
         connectedSources: []
         onNewData: function (sourceName, data) {
-            resultsModel.clear()
-            if (!data)
-                return
-            var keys = Object.keys(data)
-            var k, key, val, label
-            for (k = 0; k < keys.length; k++) {
-                key = keys[k]
-                if (key === "validate" || key === "engine")
-                    continue
-                if (key.indexOf("|weather|") >= 0) {
-                    val = data[key]
-                    label = (typeof val === "string" && val.length) ? val : key.split("|").slice(2).join(", ")
-                    resultsModel.append({ display: label, src: key })
-                }
-            }
+            var gen = root.searchGen
+            root.addHits(root.parseValidate(sourceName, data))
+            root.doneOne(gen)
         }
     }
 
     ListModel { id: resultsModel }
 
-    function search() {
-        var q = searchField.text.trim()
-        if (q.length < 2 || root.omMode)
-            return
-        resultsModel.clear()
-        valSrc.connectedSources = [root.provider + "|validate|" + q]
+    Timer {
+        id: searchDelay
+        interval: 500
+        onTriggered: root.search(searchField.text)
     }
 
-    ComboBox {
-        id: providerBox
-        Layout.fillWidth: true
-        model: [i18n("BBC Weather"), i18n("NOAA"), i18n("German Weather Service"), i18n("wetter.com"), i18n("Environment Canada"), i18n("Open-Meteo")]
-        property var ids: ["bbcukmet", "noaa", "dwd", "wettercom", "envcan", "openmeteo"]
-        currentIndex: 0
-        Component.onCompleted: {
-            var i
-            for (i = 0; i < ids.length; i++) {
-                if (root.source.indexOf(ids[i] + "|") === 0 || root.provider === ids[i] || (ids[i] === "openmeteo" && root.source === "openmeteo"))
-                    currentIndex = i
-            }
-            root.provider = ids[currentIndex]
-        }
-        onActivated: function (idx) {
-            root.provider = ids[idx]
-            if (ids[idx] === "openmeteo")
-                root.source = "openmeteo"
-        }
+    Timer {
+        id: searchTimeout
+        interval: 8000
+        onTriggered: root.pending = 0
     }
 
-    LocationSearch {
-        visible: root.omMode
+    Kirigami.FormLayout {
         Layout.fillWidth: true
-        locationName: root.locationName
-        latitude: root.latitude
-        longitude: root.longitude
-        onLocationNameChanged: root.locationName = locationName
-        onLatitudeChanged: root.latitude = latitude
-        onLongitudeChanged: {
-            root.longitude = longitude
-            root.source = "openmeteo"
-        }
-    }
-
-    RowLayout {
-        visible: !root.omMode
-        Layout.fillWidth: true
-        TextField {
-            id: searchField
+        Label {
+            Kirigami.FormData.label: i18n("Location:")
             Layout.fillWidth: true
-            placeholderText: i18n("Station or city")
-            text: root.locationName
-            onAccepted: root.search()
+            elide: Text.ElideRight
+            opacity: root.hasSource ? 1 : 0.75
+            text: root.hasSource ? (root.locationName || root.placeInfo || root.source) : i18n("None selected")
+            textFormat: Text.PlainText
         }
-        Button {
-            text: i18n("Search")
-            onClicked: root.search()
+        Label {
+            Kirigami.FormData.label: root.hasSource ? i18n("Provider:") : ""
+            Layout.fillWidth: true
+            elide: Text.ElideRight
+            opacity: root.hasSource ? 1 : 0
+            text: root.hasSource ? root.providerLabel(root.provider) : ""
+            textFormat: Text.PlainText
+        }
+    }
+
+    Kirigami.SearchField {
+        id: searchField
+        Layout.fillWidth: true
+        focus: true
+        placeholderText: root.hasSource ? i18n("Enter new location") : i18n("Enter location")
+        onTextChanged: searchDelay.restart()
+        Keys.onUpPressed: function (event) {
+            if (locationList.currentIndex > 0)
+                locationList.currentIndex--
+            event.accepted = true
+        }
+        Keys.onDownPressed: function (event) {
+            if (locationList.currentIndex < locationList.count - 1)
+                locationList.currentIndex++
+            event.accepted = true
         }
     }
 
     ListView {
-        visible: !root.omMode
+        id: locationList
         Layout.fillWidth: true
-        Layout.preferredHeight: Kirigami.Units.gridUnit * 8
+        Layout.fillHeight: true
+        Layout.preferredHeight: Kirigami.Units.gridUnit * 10
         clip: true
         model: resultsModel
+        keyNavigationEnabled: true
+        onCurrentIndexChanged: {
+            if (root._syncing || currentIndex < 0)
+                return
+            root.applyHit(resultsModel.get(currentIndex), true)
+        }
         delegate: ItemDelegate {
             width: ListView.view.width
-            text: model.display
-            highlighted: root.source === model.src
+            text: i18nc("A weather station location and the weather service it comes from",
+                        "%1 (%2)", model.display, root.providerLabel(model.provider))
+            highlighted: ListView.isCurrentItem
             onClicked: {
-                root.source = model.src
-                root.locationName = model.display
+                locationList.currentIndex = index
+                root.applyHit(resultsModel.get(index), true)
             }
+        }
+
+        Kirigami.PlaceholderMessage {
+            anchors.centerIn: parent
+            width: parent.width - Kirigami.Units.largeSpacing * 4
+            visible: locationList.count === 0 && !root.searching
+            text: {
+                if (searchField.text.trim().length >= 2)
+                    return i18n("No weather stations found for '%1'", searchField.text)
+                if (root.hasSource)
+                    return i18n("Search for a weather station to change your location")
+                return i18n("Search for a weather station to set your location")
+            }
+        }
+
+        BusyIndicator {
+            anchors.centerIn: parent
+            running: locationList.count === 0 && root.searching
+            visible: running
         }
     }
 
-    Label {
-        Layout.fillWidth: true
-        wrapMode: Text.WordWrap
-        opacity: 0.7
-        text: root.omMode
-            ? i18n("Open-Meteo — same service as the previous macOS weather widget. No API key.")
-            : (root.source.length ? root.source : i18n("Plasma Weather Report providers."))
-        font.pointSize: Kirigami.Theme.smallFont.pointSize
-    }
+    Component.onCompleted: searchField.forceActiveFocus()
 }

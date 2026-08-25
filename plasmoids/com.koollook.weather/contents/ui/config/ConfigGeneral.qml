@@ -11,18 +11,12 @@ Item {
     implicitHeight: Kirigami.Units.gridUnit * 28
 
     property string title
-    property string cfg_location: ""
-    property string cfg_locationDefault: ""
-    property string cfg_source: ""
-    property string cfg_sourceDefault: ""
-    property string cfg_provider: "bbcukmet"
-    property string cfg_providerDefault: "bbcukmet"
-    property string cfg_placeInfo: ""
-    property string cfg_placeInfoDefault: ""
-    property double cfg_latitude: 0
-    property double cfg_latitudeDefault: 0
-    property double cfg_longitude: 0
-    property double cfg_longitudeDefault: 0
+    property alias cfg_source: loc.source
+    property alias cfg_location: loc.locationName
+    property alias cfg_provider: loc.provider
+    property alias cfg_placeInfo: loc.placeInfo
+    property alias cfg_latitude: loc.latitude
+    property alias cfg_longitude: loc.longitude
     property int cfg_temperatureUnit: 0
     property int cfg_temperatureUnitDefault: 0
     property var cfg_styleMode
@@ -51,7 +45,6 @@ Item {
     property var cfg_realtimeRefractionDefault
     property var cfg_hideFrame
     property var cfg_hideFrameDefault
-    property bool _ready: false
 
     ColumnLayout {
         anchors.fill: parent
@@ -61,22 +54,6 @@ Item {
             id: loc
             Layout.fillWidth: true
             Layout.fillHeight: true
-            source: root.cfg_source
-            locationName: root.cfg_location
-            latitude: root.cfg_latitude
-            longitude: root.cfg_longitude
-            provider: root.cfg_provider
-            onSourceChanged: if (root._ready) {
-                root.cfg_source = source
-                var p = source.split("|")
-                if (p.length)
-                    root.cfg_provider = p[0]
-                if (p.length >= 3)
-                    root.cfg_placeInfo = p.slice(2).join("|")
-            }
-            onLocationNameChanged: if (root._ready) root.cfg_location = locationName
-            onLatitudeChanged: if (root._ready) root.cfg_latitude = latitude
-            onLongitudeChanged: if (root._ready) root.cfg_longitude = longitude
         }
 
         Kirigami.FormLayout {
@@ -86,10 +63,8 @@ Item {
                 Kirigami.FormData.label: i18n("Temperature:")
                 model: [i18n("Celsius"), i18n("Fahrenheit")]
                 currentIndex: Math.max(0, Math.min(count - 1, root.cfg_temperatureUnit))
-                onActivated: function(idx) { root.cfg_temperatureUnit = idx }
+                onActivated: function (idx) { root.cfg_temperatureUnit = idx }
             }
         }
     }
-
-    Component.onCompleted: _ready = true
 }

@@ -474,12 +474,31 @@ QtObject {
         error = ""
     }
 
+    function _omCoords() {
+        var lat = latitude
+        var lon = longitude
+        var parts = source.split("|")
+        if (parts.length >= 4 && parts[0] === "openmeteo") {
+            var ll = parts[parts.length - 1].split(",")
+            if (ll.length === 2) {
+                var a = Number(ll[0])
+                var b = Number(ll[1])
+                if (!isNaN(a) && !isNaN(b)) {
+                    lat = a
+                    lon = b
+                }
+            }
+        }
+        return { lat: lat, lon: lon }
+    }
+
     function _fetchOpenMeteo() {
         var reqId = ++_reqId
         var xhr = new XMLHttpRequest()
+        var c = _omCoords()
         var url = "https://api.open-meteo.com/v1/forecast"
-            + "?latitude=" + latitude
-            + "&longitude=" + longitude
+            + "?latitude=" + c.lat
+            + "&longitude=" + c.lon
             + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,is_day"
             + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum"
             + "&hourly=temperature_2m,weather_code,is_day"

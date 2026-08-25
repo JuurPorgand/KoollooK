@@ -1,5 +1,10 @@
 # Changelog — Koollook Widgets
 
+## 0.7.6
+
+- Weather: station picker matches Plasma Weather Report (search by town, all providers, auto-select)
+- Weather: choosing a station enables Apply and saves provider/source
+
 ## 0.7.5
 
 - **Koollook Muhurta** and **Koollook Hora** widgets with shared sunrise-based timekeeping

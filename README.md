@@ -6,14 +6,14 @@ Plasma 6 widgets, theme, and local accessibility STT. Former Celestial Sky (Glas
 
 | Widget | Plugin ID | Version |
 |--------|-----------|---------|
-| Koollook Planisphere | `com.koollook.planisphere` | 0.7.5 |
-| Koollook Calendar | `com.koollook.calendar` | 0.7.5 |
-| Koollook Weather | `com.koollook.weather` | 0.7.5 |
-| Koollook Muhurta | `com.koollook.muhurta` | 0.7.5 |
-| Koollook Hora | `com.koollook.hora` | 0.7.5 |
-| Koollook STT Clip | `com.koollook.sttclip` | 0.7.5 |
-| Koollook STT | `com.koollook.stt` | 0.7.5 |
-| Koollook Wavebar | `com.koollook.audioviz` | 0.7.5 |
+| Koollook Planisphere | `com.koollook.planisphere` | 0.7.6 |
+| Koollook Calendar | `com.koollook.calendar` | 0.7.6 |
+| Koollook Weather | `com.koollook.weather` | 0.7.6 |
+| Koollook Muhurta | `com.koollook.muhurta` | 0.7.6 |
+| Koollook Hora | `com.koollook.hora` | 0.7.6 |
+| Koollook STT Clip | `com.koollook.sttclip` | 0.7.6 |
+| Koollook STT | `com.koollook.stt` | 0.7.6 |
+| Koollook Wavebar | `com.koollook.audioviz` | 0.7.6 |
 `shared/glass` is QML module `org.koollook.glass`. `shared/location` is `org.koollook.location`.
 `shared/appearance/ConfigAppearance.qml` is the common Appearance page.
 `shared/timekeeping/koollook-time.js` is the Muhurta/Hora engine (browser + QML).
@@ -27,26 +27,26 @@ Writes `dist/`:
 
 - KDE Store: `com.koollook.*.plasmoid`
 - One tarball per piece (download only what you want):
-  - `koollook-colors-0.7.5.tar.zst`
-  - `koollook-icons-0.7.5.tar.zst`
-  - `koollook-plasma-0.7.5.tar.zst` (Plasma style)
-  - `koollook-titlebar-0.7.5.tar.zst` (KoollooK title bar)
-  - `koollook-dotted-0.7.5.tar.zst` (Koollook Dotted)
-  - `koollook-splash-0.7.5.tar.zst` (Plasma splash, wordmark **KoollooK**)
-  - `koollook-sddm-0.7.5.tar.zst`
-  - `koollook-plymouth-0.7.5.tar.zst`
-  - `koollook-wallpaper-0.7.5.tar.zst` plus `koollook-wallpaper-1` … `7`
-  - `koollook-accessibility-0.7.5.tar.zst`
-- Full bundle: `koollook-0.7.5.tar.zst` (every piece + `install.sh`)
+  - `koollook-colors-0.7.6.tar.zst`
+  - `koollook-icons-0.7.6.tar.zst`
+  - `koollook-plasma-0.7.6.tar.zst` (Plasma style)
+  - `koollook-titlebar-0.7.6.tar.zst` (KoollooK title bar)
+  - `koollook-dotted-0.7.6.tar.zst` (Koollook Dotted)
+  - `koollook-splash-0.7.6.tar.zst` (Plasma splash, wordmark **KoollooK**)
+  - `koollook-sddm-0.7.6.tar.zst`
+  - `koollook-plymouth-0.7.6.tar.zst`
+  - `koollook-wallpaper-0.7.6.tar.zst` plus `koollook-wallpaper-1` … `7`
+  - `koollook-accessibility-0.7.6.tar.zst`
+- Full bundle: `koollook-0.7.6.tar.zst` (every piece + `install.sh`)
 
 ```bash
 ./scripts/install.sh
 # or, from a downloaded bundle / piece dir:
-kpackagetool6 -t Plasma/Applet -i dist/com.koollook.planisphere-0.7.5.plasmoid
-kpackagetool6 -t Plasma/Applet -i dist/com.koollook.calendar-0.7.5.plasmoid
-kpackagetool6 -t Plasma/Applet -i dist/com.koollook.weather-0.7.5.plasmoid
-kpackagetool6 -t Plasma/Applet -i dist/com.koollook.muhurta-0.7.5.plasmoid
-kpackagetool6 -t Plasma/Applet -i dist/com.koollook.hora-0.7.5.plasmoid
+kpackagetool6 -t Plasma/Applet -i dist/com.koollook.planisphere-0.7.6.plasmoid
+kpackagetool6 -t Plasma/Applet -i dist/com.koollook.calendar-0.7.6.plasmoid
+kpackagetool6 -t Plasma/Applet -i dist/com.koollook.weather-0.7.6.plasmoid
+kpackagetool6 -t Plasma/Applet -i dist/com.koollook.muhurta-0.7.6.plasmoid
+kpackagetool6 -t Plasma/Applet -i dist/com.koollook.hora-0.7.6.plasmoid
 ```
 
 Then: Desktop → Add Widgets → search “Koollook”. Standalone sites: open `web/muhurta/index.html` or `web/hora/index.html`.
