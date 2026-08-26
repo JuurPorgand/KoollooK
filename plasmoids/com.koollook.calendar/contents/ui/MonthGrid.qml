@@ -319,15 +319,15 @@ Item {
                 PlasmaComponents.ToolButton {
                     required property int index
                     readonly property int decade: backend.year - (backend.year % 10)
-                    readonly property int y: decade - 1 + index
+                    readonly property int yearVal: decade - 1 + index
                     width: parent.width / 3
                     height: parent.height / 4
-                    text: String(y)
-                    opacity: (y >= decade && y <= decade + 9) ? 1 : 0.45
-                    checked: backend.year === y
+                    text: String(yearVal)
+                    opacity: (yearVal >= decade && yearVal <= decade + 9) ? 1 : 0.45
+                    checked: backend.year === yearVal
                     checkable: true
                     onClicked: {
-                        backend.goToYear(y)
+                        backend.goToYear(yearVal)
                         root.viewMode = 1
                     }
                 }
