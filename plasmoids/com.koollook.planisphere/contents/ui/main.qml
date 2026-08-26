@@ -1,10 +1,11 @@
 import QtQuick
 import QtQuick.Layouts
 import "astronomy.js" as Astronomy
+import "planetNames.js" as PlanetNames
 import "org/koollook/glass"
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
-
+import org.kde.i18n.localeData
 PlasmoidItem {
     id: root
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
@@ -16,12 +17,34 @@ PlasmoidItem {
         styleMode: Plasmoid.configuration.styleMode
         appearance: Plasmoid.configuration.appearance
     }
-
     // ── Location / sky (same lat/lon keys as Weather widget) ──────────
     readonly property real userLat: Plasmoid.configuration.latitude
     readonly property real userLon: Plasmoid.configuration.longitude
     readonly property real planetScale: Plasmoid.configuration.planetScale
     readonly property real bgOpacity: Plasmoid.configuration.bgOpacity
+
+    readonly property string planetNameLang: {
+        var mode = Plasmoid.configuration.planetNameLanguage || "auto"
+        if (mode === "system")
+            return PlanetNames.systemLanguage()
+        if (mode !== "auto" && mode.length)
+            return mode
+        var a2 = ""
+        try {
+            var c = Country.fromLocation(userLat, userLon)
+            if (c && c.isValid)
+                a2 = c.alpha2
+        } catch (e) {
+        }
+        var fromLoc = PlanetNames.languageFromCountry(a2)
+        if (fromLoc && PlanetNames.hasLanguage(fromLoc))
+            return fromLoc
+        return PlanetNames.systemLanguage()
+    }
+
+    function bodyLabel(englishName) {
+        return PlanetNames.displayName(englishName, planetNameLang)
+    }
 
     Connections {
         target: Plasmoid.configuration
@@ -736,7 +759,7 @@ PlasmoidItem {
                                     width: parent.width
                                     horizontalAlignment: Text.AlignHCenter
                                     elide: Text.ElideRight
-                                    text: modelData.name
+                                    text: root.bodyLabel(modelData.name)
                                     color: night ? "#c8d0d8" : "#f2ffffff"
                                     font.pixelSize: Math.max(12, Math.min(18, infoPanel.tabloidCardW * 0.16))
                                     font.bold: true

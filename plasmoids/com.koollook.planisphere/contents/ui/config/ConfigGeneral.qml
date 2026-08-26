@@ -4,11 +4,12 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import "../org/koollook/location"
+import "../planetNames.js" as PlanetNames
 
 Item {
     id: root
     implicitWidth: Kirigami.Units.gridUnit * 28
-    implicitHeight: Kirigami.Units.gridUnit * 22
+    implicitHeight: Kirigami.Units.gridUnit * 24
 
     property string title
     property string cfg_location: ""
@@ -19,6 +20,8 @@ Item {
     property double cfg_longitudeDefault: 0
     property double cfg_planetScale: 1.8
     property double cfg_planetScaleDefault: 1.8
+    property string cfg_planetNameLanguage: "auto"
+    property string cfg_planetNameLanguageDefault: "auto"
     property double cfg_bgOpacity: 0
     property double cfg_bgOpacityDefault: 0
     property var cfg_styleMode
@@ -49,8 +52,26 @@ Item {
     property var cfg_hideFrameDefault
     property bool _ready: false
 
+    readonly property var langLabels: {
+        var out = []
+        var ids = PlanetNames.LANG_IDS
+        var i, id, loc, label
+        for (i = 0; i < ids.length; i++) {
+            id = ids[i]
+            if (id === "auto")
+                label = i18n("Automatic (location, else Plasma language)")
+            else if (id === "system")
+                label = i18n("Plasma language")
+            else {
+                loc = Qt.locale(id)
+                label = loc.nativeLanguageName && loc.nativeLanguageName.length ? loc.nativeLanguageName : id
+            }
+            out.push(label)
+        }
+        return out
+    }
+
     ColumnLayout {
-        id: content
         anchors.fill: parent
         anchors.margins: Kirigami.Units.largeSpacing * 2
         spacing: Kirigami.Units.largeSpacing
@@ -70,6 +91,16 @@ Item {
 
         Kirigami.FormLayout {
             Layout.fillWidth: true
+
+            ComboBox {
+                id: langCombo
+                Kirigami.FormData.label: i18n("Planet names:")
+                model: root.langLabels
+                currentIndex: Math.max(0, PlanetNames.LANG_IDS.indexOf(root.cfg_planetNameLanguage))
+                onActivated: function (idx) {
+                    root.cfg_planetNameLanguage = PlanetNames.LANG_IDS[idx]
+                }
+            }
 
             SpinBox {
                 id: planetScaleSpin
@@ -100,7 +131,7 @@ Item {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             opacity: 0.7
-            text: i18n("Search sets latitude and longitude. Glass settings are on the Appearance tab — Copy/Paste style to match Calendar and Weather.")
+            text: i18n("Automatic planet names use the country at this location (KDE locale data). Plasma language follows Regional Settings. Search sets latitude and longitude. Glass settings are on the Appearance tab.")
         }
     }
 

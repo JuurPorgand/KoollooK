@@ -6,6 +6,9 @@
 - Weather: choosing a station enables Apply and saves provider/source
 - Weather: KoollooK vs Plasma Weather Report documented (`plasmoids/com.koollook.weather/README.md`)
 - Calendar: event names sit under the day number in a small font (no overlap)
+- Calendar and Planisphere docs (Plasma holidays / location / planet-name language)
+- Planisphere: planet name language (Automatic from KDE country-at-location, Plasma language, or a chosen language)
+
 
 
 ## 0.7.5

@@ -12,7 +12,7 @@
       }
     ],
     "Category": "Date and Time",
-    "Description": "Month calendar in a liquid-glass frame, using the same Plasma month view as the Digital Clock popup.",
+    "Description": "KoollooK month calendar using Plasma holiday and sky-event plugins; event names under the date.",
     "Icon": "office-calendar",
     "Id": "com.koollook.calendar",
     "License": "MIT",

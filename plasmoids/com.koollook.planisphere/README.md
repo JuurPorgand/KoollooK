@@ -1,0 +1,35 @@
+# KoollooK Planisphere
+
+Plasma 6 applet (`com.koollook.planisphere`). The sky hemisphere at the observer location: rise/set arcs, body cards, ±72 h scrubber.
+
+## Location
+
+Latitude and longitude are this applet’s own config (not System Settings location, not Weather Report, not KoollooK Weather). Search a town on the **Planisphere** page. Geocoding is Open-Meteo; the query language follows **Plasma’s UI language** (Regional Settings).
+
+Astronomy uses those coordinates only. Changing Weather’s station does not move the sky.
+
+## Planet names
+
+Internal body ids stay English (`Sun`, `Moon`, `Mercury`, …) so the astronomy engine is untouched.
+
+Displayed names:
+
+1. **Automatic (default)** — country at the observer lat/lon via KDE `KCountry.fromLocation` (KI18n locale data, same geographic country table Plasma uses). That country’s usual language is used when we have names for it. If the country is unknown (ocean, pole, disputed border), **Plasma language**.
+2. **Plasma language** — `Qt.locale()` from System Settings → Regional Settings → Language. Independent of the map location.
+3. A specific language from the combo (Estonian, English, Finnish, …).
+
+Configure: **Planisphere → Planet names**. Changing the language only relabels the cards; rise/set times are not recomputed.
+
+## What it does not share
+
+| | Planisphere | Weather / Clock |
+|--|-------------|-----------------|
+| Place | Own lat/lon | Weather station / Clock timezone |
+| Names | Own language setting | Plasma i18n catalogs |
+
+## Configure
+
+Right-click → **Configure KoollooK Planisphere…**
+
+- **Planisphere:** location search, planet name language, planet size, canvas fill.
+- **Appearance:** shared KoollooK glass.

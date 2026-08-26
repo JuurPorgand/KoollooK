@@ -31,9 +31,9 @@ ColumnLayout {
             return
         }
         var reqId = ++_reqId
-        var xhr = new XMLHttpRequest()
+        var lang = (Qt.locale().name || "en").split(/[_-]/)[0] || "en"
         var url = "https://geocoding-api.open-meteo.com/v1/search?name=" +
-                  encodeURIComponent(q) + "&count=8&language=en&format=json"
+                  encodeURIComponent(q) + "&count=8&language=" + encodeURIComponent(lang) + "&format=json"
         xhr.onreadystatechange = function() {
             if (xhr.readyState !== XMLHttpRequest.DONE) return
             if (reqId !== root._reqId) return

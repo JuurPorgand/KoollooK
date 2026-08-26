@@ -25,6 +25,15 @@ Plasma 6 widgets, theme, and local accessibility STT. Former Celestial Sky (Glas
 
 It does **not** read System Settings location, and it does **not** share the saved station with Weather Report — each applet has its own config. Full notes: `plasmoids/com.koollook.weather/README.md`.
 
+
+## Calendar
+
+**KoollooK Calendar** uses Plasma’s holiday and astronomical event plugins (same catalog as the Digital Clock popup). Holiday regions are KDE KHolidays. Event names sit under the day number. Full notes: `plasmoids/com.koollook.calendar/README.md`.
+
+## Planisphere
+
+**KoollooK Planisphere** is the local sky at the widget’s lat/lon (town search, not System Settings location). Planet **ids** stay English; **labels** follow Automatic (KDE country-at-location), Plasma language, or a chosen language. Full notes: `plasmoids/com.koollook.planisphere/README.md`.
+
 ## Package
 
 ```bash

@@ -52,6 +52,9 @@
         <entry name="planetScale" type="Double">
             <default>1.8</default>
         </entry>
+        <entry name="planetNameLanguage" type="String">
+            <default>auto</default>
+        </entry>
         <entry name="bgOpacity" type="Double">
             <default>0</default>
         </entry>
