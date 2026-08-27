@@ -8,6 +8,8 @@
 - Calendar: event names sit under the day number in a small font (no overlap)
 - Calendar and Planisphere docs (Plasma holidays / location / planet-name language)
 - Planisphere: planet name language (Automatic from KDE country-at-location, Plasma language, or a chosen language)
+- Calendar: month grid load fix (do not override ToolButton.y)
+
 
 
 
