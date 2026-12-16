@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import "../org/koollook/location"
@@ -71,9 +72,18 @@ Item {
         return out
     }
 
-    ColumnLayout {
+    QQC2.ScrollView {
+        id: scroll
         anchors.fill: parent
-        anchors.margins: Kirigami.Units.largeSpacing * 2
+        clip: true
+        contentWidth: availableWidth
+        contentHeight: column.implicitHeight + (Kirigami.Units.largeSpacing * 2) * 2
+
+    ColumnLayout {
+        id: column
+        x: Kirigami.Units.largeSpacing * 2
+        y: Kirigami.Units.largeSpacing * 2
+        width: scroll.availableWidth - (Kirigami.Units.largeSpacing * 2) * 2
         spacing: Kirigami.Units.largeSpacing
 
         LocationSearch {
@@ -133,6 +143,7 @@ Item {
             opacity: 0.7
             text: i18n("Automatic planet names use the country at this location (KDE locale data). Plasma language follows Regional Settings. Search sets latitude and longitude. Glass settings are on the Appearance tab.")
         }
+    }
     }
 
     Component.onCompleted: {
