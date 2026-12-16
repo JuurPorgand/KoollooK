@@ -39,3 +39,10 @@ Beatjänes.
 3. Ears as equalizer bars (audio/STT contexts)
 4. With griffin (Porgand + KoollooK lockup)
 5. Sleeping on carrot (suspend/empty state)
+
+## Avatar animations
+
+`avatar/` holds the DJänk assistant avatar and its animation variants
+(MIT, same as the griffin art): `djank.webp` (still), `idle-connecting.mp4`,
+`making-something.mp4`, `milestone-level-up.mp4`, `working-waiting.mp4`,
+`waking.mp4`. Sunglasses on, carrot in paw.
