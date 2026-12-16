@@ -1,4 +1,4 @@
-# Porgand mascot brief — DJ rabbit
+# Porgand mascot brief — DJänk, the DJ rabbit
 
 Status: concept, 2026-12-17. Original character (not Bugs Bunny — Warner
 Bros. IP, not public domain). Counterpart to CachyOS's DJ girl; Porgand's
@@ -13,13 +13,12 @@ the tonearm needle). Confident, unbothered, Estonian winter-night palette:
 deep charcoal/teal background, elephant-bone gold (#e7bf7e) accents,
 carrot orange as the single hot color.
 
-## Name candidates
+## Name
 
-- **Porgu** — short, from porgand, sounds like a name
-- **Jänku** — Estonian for bunny (affectionate)
-- **DJ Porgand** — literal, searchable
-- **Kõrv** — "ear", minimal
-- **Beatjänes** — beat + jänes (hare)
+**DJänk** — decided 2026-12-17. DJ + *jänku* (Estonian for bunny,
+affectionate), spelled with the ä. The Porgand assistant avatar/name
+also carries it. Earlier candidates: Porgu, Jänku, DJ Porgand, Kõrv,
+Beatjänes.
 
 ## Design rules
 
