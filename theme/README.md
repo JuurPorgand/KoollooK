@@ -63,5 +63,8 @@ Notes:
   (panels/desktop) via lookandfeeltool.
 
 Schemes: **Koollook Dark** / **Koollook Light** (gold/teal pair),
-**Aqua** (cream, crimson, gold), **Eesti** (gray, xenon blue, black),
-**Liwi** (green/white/blue). Apply in System Settings → Colors.
+**Aqua** (cream, crimson, gold), **Eesti** (dark; Estonian blue-black-white
+tricolor — blue-black depths, white text, Estonian blue accent),
+**Liwi** (light; Livonian green-white-purple tricolor — soft green-white
+fields, deep green header, purple accent). Apply in System Settings →
+Colors. Pair Eesti with accent `#0072CE`, Liwi with accent `#5E2B97`.
