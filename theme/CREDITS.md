@@ -14,8 +14,8 @@ than asserted.
 |---|---|---|---|---|
 | Color schemes (`color-schemes/`) | Original palettes (Dark, Light, Aqua, Eesti, Liwi) | Tamás Máté (Koollook) | MIT | — |
 | Plasma style (`plasma/desktoptheme/Koollook`) | Derived from the Stone Plasma style | Dharam Dhurandhar | LGPL-2.1-or-later | Rebrand, KoollooK colors/icons, Plasma 6 upkeep |
-| Icons (`icons/Koollook`) | Griffin brand icons; **creator/source not evidenced in repo — provenance to confirm** | To confirm | MIT (claimed, unconfirmed for the griffin artwork) | Sizes, symbolic variants, launcher icon |
-| Wallpapers `Koollook`, `Koollook-Light` | Griffin artwork (same uncertainty as icons) | To confirm | MIT (claimed) | Dark/light fields, sizes |
+| Icons (`icons/Koollook`) | Griffin brand icons, self-made by the KoollooK author, based on the Livonian Order (Livonian branch of the Teutonic Knights) griffin symbol | Tamás Máté (Koollook) | MIT | Sizes, symbolic variants, launcher icon |
+| Wallpapers `Koollook`, `Koollook-Light` | Griffin artwork, self-made, based on the Livonian Order griffin symbol | Tamás Máté (Koollook) | MIT | Dark/light fields, sizes |
 | Wallpapers `Koollook-1` … `-7` | **Origin not evidenced in repo — provenance to confirm** (no EXIF/credit metadata in files) | To confirm | MIT (claimed, unconfirmed) | Packaging, sizes |
 | Global themes + splash (`look-and-feel/`) | Original | Tamás Máté (Koollook) | MIT | — |
 | Window decoration `Koollook` (Aurorae) | Based on Willow Dark Alt Shader; **original author not evidenced in repo — to confirm** | To confirm | GPL-3.0-only | Rebrand, dotted stipple, colors |
