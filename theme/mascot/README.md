@@ -1,0 +1,42 @@
+# Porgand mascot brief — DJ rabbit
+
+Status: concept, 2026-12-17. Original character (not Bugs Bunny — Warner
+Bros. IP, not public domain). Counterpart to CachyOS's DJ girl; Porgand's
+default icon remains the KoollooK griffin — mascot is for community,
+Welcome, splash, stickers, social.
+
+## Concept
+
+A rabbit DJ who eats carrots between drops. Long ears up through/around
+headphones, one paw on a turntable, carrot in the other paw (or carrot as
+the tonearm needle). Confident, unbothered, Estonian winter-night palette:
+deep charcoal/teal background, elephant-bone gold (#e7bf7e) accents,
+carrot orange as the single hot color.
+
+## Name candidates
+
+- **Porgu** — short, from porgand, sounds like a name
+- **Jänku** — Estonian for bunny (affectionate)
+- **DJ Porgand** — literal, searchable
+- **Kõrv** — "ear", minimal
+- **Beatjänes** — beat + jänes (hare)
+
+## Design rules
+
+- Original silhouette: ears + headphones readable at 32px; no grey/white
+  Bugs-like coloring scheme (use cream/bone fur with teal/gold gear, or
+  dark fur with bone belly) to stay clearly distinct.
+- Carrot always present (Porgand = carrot): eaten, held, or as equipment.
+- Works as: sticker, avatar, Welcome illustration, splash cameo next to
+  griffin, loading animation (ears bounce to beat), 404/empty states.
+- Vector master required before official use (SVG), plus PNG exports.
+  Concept art is AI-generated draft only; final art should be redrawn/
+  commissioned so Porgand owns it cleanly.
+
+## Poses to develop
+
+1. Hero: behind decks, carrot in paw, ears up
+2. Eating carrot, headphones around neck (idle/About)
+3. Ears as equalizer bars (audio/STT contexts)
+4. With griffin (Porgand + KoollooK lockup)
+5. Sleeping on carrot (suspend/empty state)
