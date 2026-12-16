@@ -147,3 +147,9 @@ msgstr "Päikesetõus %1 · Päikeseloojang %2"
 msgid "Tint alpha (%):"
 msgstr "Tooni läbipaistmatus (%):"
 
+
+msgid "Sky labels:"
+msgstr "Taevasildid:"
+
+msgid "Show planet name labels in the sky"
+msgstr "Näita taevas planeetide nimesilte"

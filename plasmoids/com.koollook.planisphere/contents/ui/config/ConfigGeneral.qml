@@ -25,6 +25,8 @@ Item {
     property string cfg_planetNameLanguageDefault: "auto"
     property double cfg_bgOpacity: 0
     property double cfg_bgOpacityDefault: 0
+    property bool cfg_showSkyLabels: false
+    property bool cfg_showSkyLabelsDefault: false
     property var cfg_styleMode
     property var cfg_styleModeDefault
     property var cfg_appearance
@@ -122,6 +124,14 @@ Item {
                     if (root._ready)
                         root.cfg_planetScale = value / 10.0
                 }
+            }
+
+            CheckBox {
+                id: skyLabelsCheck
+                Kirigami.FormData.label: i18n("Sky labels:")
+                text: i18n("Show planet name labels in the sky")
+                checked: root.cfg_showSkyLabels
+                onToggled: root.cfg_showSkyLabels = checked
             }
 
             SpinBox {

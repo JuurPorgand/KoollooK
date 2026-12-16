@@ -29,6 +29,7 @@ PlasmoidItem {
     readonly property real userLon: _clampConfig(Plasmoid.configuration.longitude, -180, 180, 24.75353)
     readonly property real planetScale: _clampConfig(Plasmoid.configuration.planetScale, 0.5, 3.0, 1.8)
     readonly property real bgOpacity: _clampConfig(Plasmoid.configuration.bgOpacity, 0, 1, 0)
+    readonly property bool showSkyLabels: Plasmoid.configuration.showSkyLabels === true
 
     readonly property string planetNameLang: {
         var mode = String(Plasmoid.configuration.planetNameLanguage || "auto")
@@ -58,6 +59,7 @@ PlasmoidItem {
         function onLatitudeChanged() { root.refreshSky() }
         function onLongitudeChanged() { root.refreshSky() }
         function onPlanetScaleChanged() { root.refreshSky() }
+        function onShowSkyLabelsChanged() { root.skyPaintTick++ }
         function onBgOpacityChanged() {
             // skyCanvas lives inside fullRepresentation and is not in
             // scope here; the canvas repaints on skyPaintTick changes.
@@ -566,7 +568,7 @@ PlasmoidItem {
                             o: o, tx: ox, ty: oy, ox: ox, oy: oy, sz: sz,
                             effR: root._skyEffRadius(o.name, sz),
                             mass: root._skyMass(o.name),
-                            label: o.name === "Sun" ? "" : root.bodyLabel(o.name),
+                            label: (root.showSkyLabels && o.name !== "Sun") ? root.bodyLabel(o.name) : "",
                             above: true, pathAlt: pathAlt
                         })
                     }
