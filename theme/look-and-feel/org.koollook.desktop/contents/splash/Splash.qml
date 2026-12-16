@@ -45,7 +45,7 @@ Rectangle {
             radius: 28
             color: "transparent"
             border.width: 2
-            border.color: "#00d3b8"
+            border.color: "#e7bf7e"
             opacity: 0
         }
 
@@ -55,7 +55,7 @@ Rectangle {
             radius: lockFrame.radius
             color: "transparent"
             border.width: 6
-            border.color: "#00d3b8"
+            border.color: "#e7bf7e"
             opacity: 0
         }
     }
@@ -82,7 +82,7 @@ Rectangle {
         width: stageBox.width * 0.55
         height: 3
         radius: 1.5
-        color: "#00d3b8"
+        color: "#e7bf7e"
         opacity: 0.85
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: stageBox.bottom
@@ -101,7 +101,7 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 36
         text: "KoollooK"
-        color: "#00d3b8"
+        color: "#e7bf7e"
         font.pixelSize: 18
         opacity: 0.7
     }
