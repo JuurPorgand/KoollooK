@@ -96,7 +96,7 @@ kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage org.koolloo
 kwriteconfig6 --file plasmarc --group Theme --key name Koollook
 kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML
 kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.koollook.desktop
-WP="$HOME_SHARE/wallpapers/Koollook/contents/images/3840x2160.png"
+WP="$HOME_SHARE/wallpapers/Koollook-GriffinNight/contents/images/2560x1440.webp"
 if command -v plasma-apply-wallpaperimage >/dev/null && [[ -f "$WP" ]]; then
   plasma-apply-wallpaperimage "$WP" >/dev/null 2>&1 || true
 fi
