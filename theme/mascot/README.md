@@ -25,6 +25,8 @@ Beatjänes.
 - Original silhouette: ears + headphones readable at 32px; no grey/white
   Bugs-like coloring scheme (use cream/bone fur with teal/gold gear, or
   dark fur with bone belly) to stay clearly distinct.
+- Sunglasses are canonical: DJänk wears black sunglasses everywhere
+  (wallpapers, splash, avatar, stickers), headphones over/around them.
 - Carrot always present (Porgand = carrot): eaten, held, or as equipment.
 - Works as: sticker, avatar, Welcome illustration, splash cameo next to
   griffin, loading animation (ears bounce to beat), 404/empty states.
