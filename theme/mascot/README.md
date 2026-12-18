@@ -59,3 +59,11 @@ Every DJänk piece ships in both versions (2026-12-18): canonical file
 concept sheet and avatar still. Avatar animation variants are
 sunglasses-only; the wink loop (`avatar/djank-wink.mp4` / `.gif`)
 lifts the sunglasses, right-eye wink, left-corner smirk, drops them back.
+
+## Background variants (DJänk alone)
+
+All solo DJänk content in `avatar/` ships in white, black and
+transparent versions: stills `-white.webp` / `-black.webp` /
+`-transparent.png`, animations `-white.mp4` / `-black.mp4` /
+`-transparent.webm` (VP9 alpha), wink GIF in all three too.
+Cutouts are edge-connected white removal, so white fur/shirt stay solid.
