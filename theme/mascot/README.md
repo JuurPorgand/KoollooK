@@ -48,3 +48,14 @@ Beatjänes.
 (MIT, same as the griffin art): `djank.webp` (still), `idle-connecting.mp4`,
 `making-something.mp4`, `milestone-level-up.mp4`, `working-waiting.mp4`,
 `waking.mp4`. Sunglasses on, carrot in paw.
+
+## Sunglasses / plain variants
+
+Every DJänk piece ships in both versions (2026-12-18): canonical file
+(sunglasses, except Griffin Storm whose canonical stays plain) plus
+`-sunglasses` and `-plain` siblings — wallpapers
+(`2560x1440-sunglasses.webp` / `2560x1440-plain.webp`), splash
+(`griffin-splash-sunglasses.webp` / `griffin-splash-plain.webp`),
+concept sheet and avatar still. Avatar animation variants are
+sunglasses-only; the wink loop (`avatar/djank-wink.mp4` / `.gif`)
+lifts the sunglasses, right-eye wink, left-corner smirk, drops them back.
